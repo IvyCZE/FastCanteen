@@ -168,7 +168,7 @@ on white and white on dark gray; system bar icons follow the theme.
 1. **Welcome:** the logo (`drawable/ic_logo.xml`, from the author's SVG), name, tagline, sign-in button.
 2. **Form:** canteen address, username and password on one panel, centered on the whole page. Dark theme: panel
    `#1c1b1a` (the logo circle color) with fields a step darker (`#141312`). Light theme: panel `surfaceContainerHigh`
-   with `surface` fields and theme ink (it used to be dark in every theme; the user asked for it to follow the
+   with `surfaceContainerLowest` fields and theme ink (it used to be dark in every theme; the user asked for it to follow the
    theme). The palette is `LoginPalette` in `LoginScreen.kt`.
    The arrow in the password field signs in (a spinner while working); a small text link shows or hides the
    password; errors appear under the fields.
@@ -316,6 +316,14 @@ Also update sections 5, 6, 8 and 9 above when they stop being true, and the READ
 visible behavior changes.
 
 ## Log
+
+### 2026-12-12, light login fields use the lightest surface
+- In the light theme the login fields used `surface`, the same color as the page, so they looked like holes in
+  the panel and the panel barely stood out. Fields now use `surfaceContainerLowest` (white) on the
+  `surfaceContainerHigh` panel. The dark palette is unchanged. Interpretation: "wrong on one of them" was taken as
+  the light theme, the one the journal already listed as unchecked.
+- Verified: `:core:test`, `:app:testDebugUnitTest`, `:app:lintDebug` (no warnings besides `UseKtx`/`UseTomlInstead`),
+  `:app:assembleDebug`. Not seen on a device.
 
 ### 2026-11-11, published on GitHub
 - Remote `origin` is `https://github.com/IvyCZE/FastCanteen` (public). `main` and the tag `v0.1.1` (commit

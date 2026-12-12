@@ -125,7 +125,7 @@ private val LocalLoginPalette = staticCompositionLocalOf { DarkPalette }
 private fun loginPalette(dark: Boolean): LoginPalette {
     if (dark) return DarkPalette
     val colors = MaterialTheme.colorScheme
-    return LoginPalette(panel = colors.surfaceContainerHigh, field = colors.surface, ink = colors.onSurface, error = colors.error)
+    return LoginPalette(panel = colors.surfaceContainerHigh, field = colors.surfaceContainerLowest, ink = colors.onSurface, error = colors.error)
 }
 
 // Kept free above and below the content, where the top bar and the footer sit, so the content is centered on the page.
